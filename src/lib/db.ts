@@ -14,18 +14,31 @@ const globalForPg = globalThis as unknown as {
 };
 
 function getConnectionString(): string {
-  const url =
+  const directUrl =
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
-    process.env.POSTGRES_PRISMA_URL;
+    process.env.POSTGRES_PRISMA_URL ||
+    process.env.DATABASE_URL_UNPOOLED ||
+    process.env.POSTGRES_URL_NON_POOLING;
 
-  if (!url) {
-    throw new Error(
-      "Environment variable DATABASE_URL atau POSTGRES_URL belum diatur."
-    );
+  if (directUrl) {
+    return directUrl;
   }
 
-  return url;
+  // Fallback jika integrasi Vercel Marketplace memakai custom prefix
+  const prefixedKey = Object.keys(process.env).find(
+    (key) =>
+      (key.endsWith("_DATABASE_URL") || key.endsWith("_POSTGRES_URL")) &&
+      Boolean(process.env[key])
+  );
+
+  if (prefixedKey && process.env[prefixedKey]) {
+    return process.env[prefixedKey]!;
+  }
+
+  throw new Error(
+    "Environment variable DATABASE_URL atau POSTGRES_URL belum diatur."
+  );
 }
 
 function getPool(): Pool {

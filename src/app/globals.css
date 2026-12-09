@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8f5;
-  --foreground: #18181b;
+  --background: #fbf7f2;
+  --foreground: #1c1917;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(251, 191, 36, 0.12) 0px, transparent 45%),
+    radial-gradient(at 100% 10%, rgba(234, 88, 12, 0.08) 0px, transparent 40%);
   color: var(--foreground);
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
